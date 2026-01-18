@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthy Store</title>
+
+<style>
+:root{
+  --green:#2e7d32;
+  --green-light:#e8f5e9;
+  --text:#263238;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:arial, sans-serif;
+}
+
+body{
+  margin:0;
+  background:var(--green-light);
+  color:var(--text);
+}
+
+/* ===== Header ===== */
+header{
+  border-bottom: 1px solid rgba(39, 215, 51, .3);
+}
+
+.navbar{
+  max-width:1200px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:var(--green);
+}
+
+nav a{
+  margin-right:15px;
+  text-decoration:none;
+  color:#555;
+  font-weight: 500;
+}
+
+nav a:hover{
+  color:var(--green);
+}
+
+
+/* ===== Mobile Menu =====*/
+.menu-toggle{
+  font-size: 28px;
+  cursor: pointer;
+  display: none;
+  color: var(--green);
+}
+
+/* Desktop */
+@media (max-width: 768px){
+  nav{
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 260px;
+    height: 100vh;
+    background:var(--green-light);
+    display: flex;
+    flex-direction: column;
+    padding: 80px 25px;
+    gap: 20px;
+    box-shadow: -5px 0 20px rgba(0,0,0,.1);
+    transition: .4s ease;
+    z-index: 999;
+  }
+  nav.active{
+    right: 0;
+  }
+  nav a {
+    font-size: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(39, 215, 51, .3);
+  }
+  .menu-toggle{
+    display: block;
+  }
+}
+
+/* ===== Hero ===== */
+.hero{
+  padding:80px 20px;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:36px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin-bottom:15px;
+}
+
+.hero span{
+  color: var(--green);
+  font-weight: 600;
+}
+
+.hero p{
+  max-width:600px;
+  margin:auto;
+  color:#666;
+}
+
+/* ===== Cards ===== */
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:60px 20px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:35px;
+}
+
+.card{
+  background:white;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid rgba(39, 215, 51, .25);
+  transition:.4s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  border-color: var(--green);
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  filter: grayscale(20%);
+}
+
+.card-content{
+  padding:22px;
+}
+
+.card h3{
+  margin:0 0 8px;
+  font-size:18px;
+  font-weight: 500;
+}
+
+.card p{
+  font-size:14px;
+  color:#666;
+  margin-bottom:15px;
+}
+
+.price{
+  font-size:20px;
+  font-weight:bold;
+  color:var(--green);
+  margin-bottom:18px;
+}
+
+.card button{
+  width:100%;
+  padding:11px;
+  background:transparent;
+  border: 1px solid var(--green);
+  color: var(--green);
+  letter-spacing: 1px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:14px;
+  transition: .3s;
+}
+
+.card button:hover{
+  background:var(--green);
+  color: white;
+}
+
+/* ===== Footer ===== */
+footer{
+  border-top: 1px solid rgba(39, 215, 51, .2);
+  text-align:center;
+  padding:25px;
+  font-size:13px;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="logo">HealthyLife</div>
+     <div class="menu-toggle" id="menuToggle">
+      ☰
+    </div>
+    <nav id="mobileMenu">
+      <a href="index.html">متجر أزرق</a>
+      <a href="page2.html">رفاهية</a>
+      <a href="page3.html">حياة صحية</a>
+      <a href="page4.html">مبدع</a>
+      <a href="page5.html">متجر نشط</a>
+      <a href="page6.html">شراء سريع</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>منتجات <span> صحية </span> من الطبيعة</h1>
+  <p>نختار لك الأفضل بعناية لتعيش حياة صحية وآمنة</p>
+</section>
+
+<section class="container">
+  <div class="cards">
+
+    <div class="card">
+      <img src="images/عسل طبيعي.webp">
+      <div class="card-content">
+        <h3>عسل طبيعي</h3>
+        <p>غني بالفيتامينات</p>
+        <div class="price">25$</div>
+        <button>أضف للسلة</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/شاي أخضر.jpg">
+      <div class="card-content">
+        <h3>شاي أخضر</h3>
+        <p>مفيد للجسم والراحة</p>
+        <div class="price">15$</div>
+        <button>أضف للسلة</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/زيت زيتون.webp">
+      <div class="card-content">
+        <h3>زيت زيتون</h3>
+        <p>بكر طبيعي 100%</p>
+        <div class="price">18$</div>
+        <button>أضف للسلة</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/كريم طبيعي.webp">
+      <div class="card-content">
+        <h3>كريم طبيعي</h3>
+        <p>للعناية بالبشرة</p>
+        <div class="price">22$</div>
+        <button>أضف للسلة</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/أعشاب طبية.webp">
+      <div class="card-content">
+        <h3>أعشاب طبية</h3>
+        <p>مستخلصة من الطبيعة</p>
+        <div class="price">12$</div>
+        <button>أضف للسلة</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/مكمل غذائي.jpg">
+      <div class="card-content">
+        <h3>مكمل غذائي</h3>
+        <p>دعم صحي يومي</p>
+        <div class="price">30$</div>
+        <button>أضف للسلة</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/صابون طبيعي.webp">
+      <div class="card-content">
+        <h3>صابون طبيعي</h3>
+        <p>لطيف على البشرة</p>
+        <div class="price">8$</div>
+        <button>أضف للسلة</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/عناية شعر.webp">
+      <div class="card-content">
+        <h3>عناية شعر</h3>
+        <p>مكونات نباتية</p>
+        <div class="price">20$</div>
+        <button>أضف للسلة</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 HealthyLife – جميع الحقوق محفوظة
+</footer>
+
+<script>
+const toggle =
+document.getElementById("menuToggle");
+const menu =
+document.getElementById("mobileMenu")
+toggle.onclick = () =>{
+  menu.classList.toggle("active")
+}
+</script>
+
+</body>
+</html>

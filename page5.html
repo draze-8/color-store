@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Active Store</title>
+
+<style>
+:root{
+  --orange:#f97316;
+  --gray:#f5f5f5;
+  --text:#1f2937;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:arial, sans-serif;
+}
+
+body{
+  margin:0;
+  background:var(--gray);
+  color:var(--text);
+}
+
+/* ===== Header ===== */
+header{
+  border-bottom:1px solid rgba(220, 122, 36, .3);
+}
+
+.navbar{
+  max-width:1200px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:var(--orange);
+}
+
+nav a{
+  margin-right:15px;
+  text-decoration:none;
+  color:#555;
+  font-weight: 500;
+}
+
+nav a:hover{
+  color:var(--orange);
+}
+
+/* ===== Mobile Menu =====*/
+.menu-toggle{
+  font-size: 28px;
+  cursor: pointer;
+  display: none;
+  color: var(--orange);
+}
+
+/* Desktop */
+@media (max-width: 768px){
+  nav{
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 260px;
+    height: 100vh;
+    background:var(--gray);
+    display: flex;
+    flex-direction: column;
+    padding: 80px 25px;
+    gap: 20px;
+    box-shadow: -5px 0 20px rgba(0,0,0,.1);
+    transition: .4s ease;
+    z-index: 999;
+  }
+  nav.active{
+    right: 0;
+  }
+  nav a {
+    font-size: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(220, 122, 36, .3);
+  }
+  .menu-toggle{
+    display: block;
+  }
+}
+
+/* ===== Hero ===== */
+.hero{
+  padding:80px 20px;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:36px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin-bottom:15px;
+}
+
+.hero span{
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.hero p{
+  color: #bbb;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* ===== Products ===== */
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:60px 20px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:35px;
+}
+
+.card{
+  background:white;
+  border: 1px solid rgba(220, 122, 36, .25);
+  border-radius:16px;
+  overflow:hidden;
+  transition:.4s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  border-color: var(--orange);
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  filter: grayscale(20%);
+}
+
+.card-content{
+  padding:22px;
+}
+
+.card h3{
+  margin:0 0 8px;
+  font-size:18px;
+  font-weight: 500;
+}
+
+.card p{
+  font-size:14px;
+  color:#555;
+  margin-bottom:15px;
+}
+
+.price{
+  font-size:20px;
+  font-weight:bold;
+  color:var(--orange);
+  margin-bottom:18px;
+}
+
+.card button{
+  width:100%;
+  padding:11px;
+  border:1px solid var(--orange);
+  background:transparent;
+  color:var(--orange);
+  border-radius:10px;
+  cursor:pointer;
+  font-size:14px;
+  transition:.3s;
+  letter-spacing: 1px;
+}
+
+.card button:hover{
+  background:var(--orange);
+  color: white;
+}
+
+/* ===== Footer ===== */
+footer{
+  border-top: 1px solid rgba(220, 122, 36, .2);
+  text-align:center;
+  padding:25px;
+  font-size:13px;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="logo">ActiveStore</div>
+     <div class="menu-toggle" id="menuToggle">
+      ☰
+    </div>
+    <nav id="mobileMenu">
+      <a href="index.html">متجر أزرق</a>
+      <a href="page2.html">رفاهية</a>
+      <a href="page3.html">حياة صحية</a>
+      <a href="page4.html">مبدع</a>
+      <a href="page5.html">متجر نشط</a>
+      <a href="page6.html">شراء سريع</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>منتجات  تحفّز <span> نشاطك</span></h1>
+  <p>أدوات، رياضة وملابس تجعل يومك أفضل</p>
+</section>
+
+<section class="container">
+  <div class="cards">
+
+    <div class="card">
+      <img src="images/حذاء رياضي.webp">
+      <div class="card-content">
+        <h3>حذاء رياضي</h3>
+        <p>خفيف ومرن للجري</p>
+        <div class="price">120$</div>
+        <button>اشترِ الآن</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/قفازات رياضية.webp">
+      <div class="card-content">
+        <h3>قفازات رياضية</h3>
+        <p>تحكم ممتاز</p>
+        <div class="price">25$</div>
+        <button>اشترِ الآن</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/قميص رياضي.webp">
+      <div class="card-content">
+        <h3>قميص رياضي</h3>
+        <p>قماش مريح وجاف</p>
+        <div class="price">45$</div>
+        <button>اشترِ الآن</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/زجاجة ماء.webp">
+      <div class="card-content">
+        <h3>زجاجة ماء</h3>
+        <p>مثالية للتمارين</p>
+        <div class="price">15$</div>
+        <button>اشترِ الآن</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/سوار للياقة.jpg">
+      <div class="card-content">
+        <h3>سوار للياقة</h3>
+        <p>قياس نشاطك اليومي</p>
+        <div class="price">60$</div>
+        <button>اشترِ الآن</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/حزام رياضي.webp">
+      <div class="card-content">
+        <h3>حزام رياضي</h3>
+        <p>دعم ممتاز للتمارين</p>
+        <div class="price">30$</div>
+        <button>اشترِ الآن</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/قفازات لياقة.webp">
+      <div class="card-content">
+        <h3>قفازات لياقة</h3>
+        <p>مريحة وآمنة</p>
+        <div class="price">20$</div>
+        <button>اشترِ الآن</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/حقيبة رياضية.webp">
+      <div class="card-content">
+        <h3>حقيبة رياضية</h3>
+        <p>تصميم عملي وأنيق</p>
+        <div class="price">75$</div>
+        <button>اشترِ الآن</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 ActiveStore – جميع الحقوق محفوظة
+</footer>
+
+<script>
+const toggle =
+document.getElementById("menuToggle");
+const menu =
+document.getElementById("mobileMenu")
+toggle.onclick = () =>{
+  menu.classList.toggle("active")
+}
+</script>
+
+</body>
+</html>
